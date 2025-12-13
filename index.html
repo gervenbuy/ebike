@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 關鍵修正：加入這行解決圖床防盜連問題 -->
+    <meta name="referrer" content="no-referrer">
+    <title>電車男電能車 | 智慧出行專家</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #f8fafc;
+        }
+        .hero-bg {
+            /* 主視覺圖片 */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://i.meee.com.tw/GYdysj0.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        .product-card {
+            transition: all 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #0ea5e9;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .spin-anim {
+            animation: spin 0.5s linear;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center gap-2">
+                        <i class="fa-solid fa-bolt text-sky-500 text-3xl"></i>
+                        <span class="font-bold text-2xl text-slate-800 tracking-wider">電車男<span class="text-sky-500">電能車</span></span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#products" class="text-slate-600 hover:text-sky-500 font-medium transition" onclick="filterProducts('all')">全部車款</a>
+                    <a href="#products" class="text-slate-600 hover:text-sky-500 font-medium transition" onclick="filterProducts('電輔車')">電輔車</a>
+                    <a href="#products" class="text-slate-600 hover:text-sky-500 font-medium transition" onclick="filterProducts('電動滑板車')">電動滑板車</a>
+                    <a href="#products" class="text-slate-600 hover:text-sky-500 font-medium transition" onclick="filterProducts('微型二輪')">微型二輪</a>
+                    <a href="#contact" class="bg-sky-500 text-white px-5 py-2 rounded-full hover:bg-sky-600 transition font-medium">聯絡我們</a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-sky-500 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#products" onclick="filterProducts('all'); toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-sky-500 hover:bg-slate-50">全部車款</a>
+                <a href="#products" onclick="filterProducts('電輔車'); toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-sky-500 hover:bg-slate-50">電輔車</a>
+                <a href="#products" onclick="filterProducts('電動滑板車'); toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-sky-500 hover:bg-slate-50">電動滑板車</a>
+                <a href="#products" onclick="filterProducts('微型二輪'); toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-sky-500 hover:bg-slate-50">微型二輪</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-bg h-[500px] flex items-center justify-center text-center px-4 relative">
+        <div class="relative z-10 max-w-3xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 tracking-tight drop-shadow-lg">
+                未來移動，<span class="text-sky-400">從這裡開始</span>
+            </h1>
+            <p class="text-xl text-gray-200 mb-8 font-light">
+                專營電輔車、電動滑板車與微型二輪電動車。<br>環保、時尚、高效，讓您的城市通勤成為一種享受。
+            </p>
+            <a href="#products" class="inline-block bg-sky-500 hover:bg-sky-600 text-white font-bold py-3 px-8 rounded-full text-lg transition shadow-lg transform hover:scale-105">
+                探索最新車款
+            </a>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="p-6">
+                    <div class="w-16 h-16 bg-sky-100 rounded-full flex items-center justify-center mx-auto mb-4 text-sky-500 text-2xl">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">綠能環保</h3>
+                    <p class="text-slate-600">零排放、低噪音，為地球盡一份心力，享受清新的騎乘體驗。</p>
+                </div>
+                <div class="p-6">
+                    <div class="w-16 h-16 bg-sky-100 rounded-full flex items-center justify-center mx-auto mb-4 text-sky-500 text-2xl">
+                        <i class="fa-solid fa-wrench"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">專業維修</h3>
+                    <p class="text-slate-600">不僅賣車，更懂修車。完善的售後服務與技術支援，讓您無後顧之憂。</p>
+                </div>
+                <div class="p-6">
+                    <div class="w-16 h-16 bg-sky-100 rounded-full flex items-center justify-center mx-auto mb-4 text-sky-500 text-2xl">
+                        <i class="fa-solid fa-battery-full"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">強勁續航</h3>
+                    <p class="text-slate-600">嚴選高品質鋰電池車款，超長續航力，滿足您日常通勤與休閒需求。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Section -->
+    <main id="products" class="flex-grow py-16 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">熱銷車款推薦</h2>
+                
+                <div class="flex flex-col md:flex-row justify-center items-center gap-4 mb-8">
+                    <div class="flex justify-center flex-wrap gap-2 md:gap-4" id="category-filters">
+                        <button onclick="filterProducts('all')" class="filter-btn active bg-sky-500 text-white px-4 py-2 rounded-full text-sm md:text-base transition shadow-sm border border-transparent hover:bg-sky-600">
+                            全部
+                        </button>
+                        <button onclick="filterProducts('電輔車')" class="filter-btn bg-white text-slate-600 border border-slate-200 px-4 py-2 rounded-full text-sm md:text-base transition hover:border-sky-500 hover:text-sky-500">
+                            電輔車
+                        </button>
+                        <button onclick="filterProducts('電動滑板車')" class="filter-btn bg-white text-slate-600 border border-slate-200 px-4 py-2 rounded-full text-sm md:text-base transition hover:border-sky-500 hover:text-sky-500">
+                            電動滑板車
+                        </button>
+                        <button onclick="filterProducts('微型二輪')" class="filter-btn bg-white text-slate-600 border border-slate-200 px-4 py-2 rounded-full text-sm md:text-base transition hover:border-sky-500 hover:text-sky-500">
+                            微型二輪
+                        </button>
+                    </div>
+                    
+                    <button onclick="refreshData()" id="refresh-btn" class="text-slate-500 hover:text-sky-600 px-4 py-2 rounded-full text-sm font-medium transition flex items-center gap-2 border border-dashed border-slate-300 hover:border-sky-500">
+                        <i class="fa-solid fa-rotate-right" id="refresh-icon"></i> 更新資料
+                    </button>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loading" class="flex justify-center items-center py-20">
+                <div class="loader"></div>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 hidden">
+                <!-- Products will be injected here via JS -->
+            </div>
+            
+            <!-- No Data Message -->
+            <div id="no-data" class="hidden text-center py-20">
+                <p class="text-xl text-slate-500">目前沒有相關產品資料，請檢查 Google Sheet 設定。</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer & Contact -->
+    <footer id="contact" class="bg-slate-900 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <i class="fa-solid fa-bolt text-sky-500 text-2xl"></i>
+                        <span class="font-bold text-2xl tracking-wider">電車男電能車</span>
+                    </div>
+                    <p class="text-slate-400 mb-6 leading-relaxed">
+                        我們致力於推廣綠色交通，為城市通勤提供最佳解決方案。<br>無論是上下班、接送小孩，或是假日休閒，都有適合您的車款。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://lin.ee/yMJl8aY" target="_blank" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-sky-500 hover:bg-sky-500 hover:text-white transition">
+                            <i class="fa-brands fa-line"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-sky-500 hover:bg-sky-500 hover:text-white transition">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-sky-500 hover:bg-sky-500 hover:text-white transition">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-6 text-sky-400">聯絡資訊</h3>
+                    <ul class="space-y-4 text-slate-300">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot mt-1 text-sky-500"></i>
+                            <span>台中市東區雙十路一段4之24號</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-sky-500"></i>
+                            <span>聯絡手機：0901413441</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-clock text-sky-500"></i>
+                            <span>週一至週日 10:00 - 23:30</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 text-center text-slate-500 text-sm">
+                &copy; 2025 電車男電能車. All rights reserved. Designed by 電商神助手.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ================= CONFIGURATION =================
+        // Google Apps Script Web App URL (優先使用)
+        const googleScriptUrl = 'https://script.google.com/macros/s/AKfycbytRiR-nUxEnjrZAaAS4uV7Xgo_-1EI1k9fTIeY4bm-zk-_rYZX4xB5UoiSVAGzlCxB4Q/exec'; 
+        
+        // Google Sheet CSV URL (備援使用)
+        const googleSheetCSVUrl = 'https://docs.google.com/spreadsheets/d/1fo3Ck6CFY8azzj6L31fLXXmby_WasKTKkFXyr7xQFmM/export?format=csv';
+        // =================================================
+
+        const mockData = [
+            {
+                name: "範例：城市獵人 City Hunter",
+                price: "$26,800",
+                category: "電輔車",
+                title: "目前讀取不到您的 Google Sheet，請檢查權限設定。這是範例資料。",
+                image: "https://images.unsplash.com/photo-1571068316344-75bc76f77890"
+            }
+        ];
+
+        let allProducts = [];
+        let currentFilter = 'all';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initData();
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        async function initData() {
+            const loader = document.getElementById('loading');
+            const grid = document.getElementById('product-grid');
+            const noData = document.getElementById('no-data');
+            
+            loader.style.display = 'flex';
+            grid.classList.add('hidden');
+            noData.classList.add('hidden');
+            
+            try {
+                // 優先嘗試 Google Apps Script (JSON)
+                console.log("嘗試使用 Script API 讀取資料...");
+                if (googleScriptUrl) {
+                    const uniqueScriptUrl = `${googleScriptUrl}?t=${new Date().getTime()}`;
+                    const response = await fetch(uniqueScriptUrl);
+                    if (!response.ok) throw new Error("Script fetch failed");
+                    const data = await response.json();
+                    
+                    if (Array.isArray(data)) {
+                        allProducts = data;
+                        console.log("Script API 讀取成功！", data);
+                    } else {
+                        throw new Error("Data format error");
+                    }
+                } else {
+                    throw new Error("No Script URL");
+                }
+            } catch (scriptError) {
+                console.warn("Script API 讀取失敗，切換至 CSV 備援模式...", scriptError);
+                
+                // 備援：嘗試 Google Sheet CSV
+                try {
+                    if (googleSheetCSVUrl) {
+                        const uniqueUrl = `${googleSheetCSVUrl}&t=${new Date().getTime()}`;
+                        const response = await fetch(uniqueUrl);
+                        if (!response.ok) throw new Error("CSV fetch failed");
+                        const csvText = await response.text();
+                        allProducts = parseCSV(csvText);
+                        console.log("CSV 讀取成功！");
+                    } else {
+                        throw new Error("No CSV URL");
+                    }
+                } catch (csvError) {
+                    console.error("所有讀取方式皆失敗，使用範例資料。", csvError);
+                    allProducts = mockData;
+                    alert("無法讀取 Google Sheet 資料。已顯示範例資料。");
+                }
+            } finally {
+                loader.style.display = 'none';
+                grid.classList.remove('hidden');
+                
+                if (allProducts.length === 0) allProducts = mockData;
+                
+                filterProducts(currentFilter);
+            }
+        }
+
+        function refreshData() {
+            const icon = document.getElementById('refresh-icon');
+            icon.classList.add('spin-anim');
+            setTimeout(() => {
+                icon.classList.remove('spin-anim');
+            }, 500);
+            initData();
+        }
+
+        /**
+         * 智慧型 CSV 解析器 (Smart CSV Parser)
+         * 1. 讀取第一列標題
+         * 2. 自動偵測 image, name, price 等欄位在哪個位置
+         * 3. 根據位置去抓資料，不再依賴固定順序
+         */
+        function parseCSV(csvText) {
+            const result = [];
+            const lines = csvText.split(/\r\n|\n/);
+            
+            if (lines.length < 2) return [];
+
+            // 1. 解析標題列 (Header Row)
+            const headers = splitCSVLine(lines[0]).map(h => h.toLowerCase().trim());
+            console.log("偵測到的 CSV 標題:", headers);
+
+            // 建立欄位索引地圖
+            const colMap = {
+                name: headers.indexOf('name') > -1 ? headers.indexOf('name') : headers.findIndex(h => h.includes('商品') || h.includes('品名')),
+                price: headers.indexOf('price') > -1 ? headers.indexOf('price') : headers.findIndex(h => h.includes('價格') || h.includes('售價')),
+                category: headers.indexOf('category') > -1 ? headers.indexOf('category') : headers.findIndex(h => h.includes('分類') || h.includes('種類')),
+                title: headers.indexOf('title') > -1 ? headers.indexOf('title') : headers.findIndex(h => h.includes('說明') || h.includes('描述') || h.includes('title')),
+                image: headers.indexOf('image') > -1 ? headers.indexOf('image') : headers.findIndex(h => h.includes('圖') || h.includes('img'))
+            };
+
+            // 2. 解析資料列
+            for (let i = 1; i < lines.length; i++) {
+                const line = lines[i].trim();
+                if (!line) continue;
+
+                const columns = splitCSVLine(line);
+                
+                // 根據索引地圖抓資料，如果找不到對應欄位就給空字串
+                const item = {
+                    name: colMap.name > -1 ? columns[colMap.name] : (columns[0] || ''),
+                    price: colMap.price > -1 ? columns[colMap.price] : (columns[1] || ''),
+                    category: colMap.category > -1 ? columns[colMap.category] : (columns[2] || ''),
+                    title: colMap.title > -1 ? columns[colMap.title] : (columns[3] || ''),
+                    image: colMap.image > -1 ? columns[colMap.image] : (columns[4] || '')
+                };
+
+                // 清除可能的引號與空白
+                for(let key in item) {
+                    if(item[key]) item[key] = item[key].trim();
+                }
+
+                result.push(item);
+            }
+            return result;
+        }
+
+        // 輔助函式：處理 CSV 單行切割 (包含引號處理)
+        function splitCSVLine(line) {
+            const columns = [];
+            let currentVal = '';
+            let inQuotes = false;
+
+            for (let j = 0; j < line.length; j++) {
+                const char = line[j];
+                if (char === '"') {
+                    if (inQuotes && j + 1 < line.length && line[j + 1] === '"') {
+                        currentVal += '"';
+                        j++; 
+                    } else {
+                        inQuotes = !inQuotes;
+                    }
+                } else if (char === ',' && !inQuotes) {
+                    columns.push(currentVal);
+                    currentVal = '';
+                } else {
+                    currentVal += char;
+                }
+            }
+            columns.push(currentVal);
+            return columns;
+        }
+
+        function convertImageLink(url) {
+            if (!url) return '';
+            let cleanUrl = url.trim();
+
+            if (cleanUrl.includes('drive.google.com')) {
+                let match = cleanUrl.match(/\/d\/(.+?)\//);
+                if (match) return `https://drive.google.com/uc?export=view&id=${match[1]}`;
+                match = cleanUrl.match(/id=(.+?)($|&)/);
+                if (match) return `https://drive.google.com/uc?export=view&id=${match[1]}`;
+            }
+            if (cleanUrl.includes('dropbox.com') && cleanUrl.includes('dl=0')) {
+                return cleanUrl.replace('dl=0', 'dl=1');
+            }
+            return cleanUrl;
+        }
+
+        function handleImageError(imgElement, originalUrl) {
+            if (imgElement.getAttribute('data-retried') === 'true') {
+                imgElement.src = 'https://via.placeholder.com/400x300?text=No+Image';
+                return;
+            }
+            imgElement.setAttribute('data-retried', 'true');
+            // 使用代理
+            const proxyUrl = `https://wsrv.nl/?url=${encodeURIComponent(originalUrl)}&w=400&h=300&fit=cover`;
+            imgElement.src = proxyUrl;
+        }
+
+        function renderProducts(products) {
+            const grid = document.getElementById('product-grid');
+            const noData = document.getElementById('no-data');
+            
+            grid.innerHTML = '';
+            
+            if (!products || products.length === 0) {
+                noData.classList.remove('hidden');
+                return;
+            } else {
+                noData.classList.add('hidden');
+            }
+
+            products.forEach(product => {
+                // *** 最終防線：極寬容的欄位對應 ***
+                // 優先使用完全匹配的 key (JSON 模式)，其次使用智慧解析的 key
+                const name = product.name || product['name'] || product['Name'] || '未命名商品';
+                const price = product.price || product['price'] || product['Price'] || '電洽';
+                const cat = product.category || product['category'] || product['Category'] || '';
+                const desc = product.title || product['title'] || product['Title'] || product.description || '';
+                
+                // 圖片欄位：增加更多可能的變體
+                const rawImg = product.image || product['image'] || product['Image'] || product['img'] || '';
+                const img = convertImageLink(rawImg);
+
+                let badgeColor = 'bg-slate-500';
+                if (cat.includes('電輔車')) badgeColor = 'bg-emerald-500';
+                else if (cat.includes('滑板車')) badgeColor = 'bg-amber-500';
+                else if (cat.includes('微型')) badgeColor = 'bg-indigo-500';
+
+                // *** 修正：使用 aspect-square 優化 1:1 圖片顯示 ***
+                const card = `
+                    <div class="product-card bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden flex flex-col h-full group">
+                        <div class="relative aspect-square overflow-hidden bg-slate-200">
+                            <span class="absolute top-4 left-4 ${badgeColor} text-white text-xs font-bold px-3 py-1 rounded-full z-10 shadow-md">
+                                ${cat}
+                            </span>
+                            <img src="${img}" alt="${name}" 
+                                 referrerpolicy="no-referrer"
+                                 class="w-full h-full object-cover transition duration-500 group-hover:scale-110" 
+                                 onerror="handleImageError(this, '${img}')">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">${name}</h3>
+                            <p class="text-slate-500 text-sm mb-4 line-clamp-3 flex-grow">${desc}</p>
+                            <div class="flex items-center justify-between mt-4 pt-4 border-t border-slate-100">
+                                <span class="text-2xl font-bold text-sky-600">${price}</span>
+                                <button onclick="inquireProduct('${name}')" class="bg-slate-800 hover:bg-sky-500 text-white px-4 py-2 rounded-lg transition text-sm font-medium flex items-center gap-2">
+                                    <i class="fa-regular fa-comment-dots"></i> 詢問
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += card;
+            });
+        }
+
+        function filterProducts(category) {
+            currentFilter = category;
+            
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                if (btn.innerText.includes(category === 'all' ? '全部' : category)) {
+                    btn.classList.remove('bg-white', 'text-slate-600', 'border-slate-200');
+                    btn.classList.add('bg-sky-500', 'text-white', 'border-transparent');
+                } else {
+                    btn.classList.add('bg-white', 'text-slate-600', 'border-slate-200');
+                    btn.classList.remove('bg-sky-500', 'text-white', 'border-transparent');
+                }
+            });
+
+            if (category === 'all') {
+                renderProducts(allProducts);
+            } else {
+                const filtered = allProducts.filter(p => {
+                    const cat = p.category || p['category'] || '';
+                    return cat.includes(category);
+                });
+                renderProducts(filtered);
+            }
+        }
+
+        function inquireProduct(productName) {
+            if(confirm(`您想詢問「${productName}」的詳細資訊嗎？\n(點擊確定將跳轉至 LINE 官方帳號)`)) {
+                window.open('https://lin.ee/yMJl8aY', '_blank');
+            }
+        }
+    </script>
+</body>
+</html>
