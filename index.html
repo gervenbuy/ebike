@@ -131,7 +131,71 @@ detail.innerHTML='<span class="overline">'+m.cat.toUpperCase()+' / EVMAN</span><
 overlay.classList.add("show");document.body.style.overflow="hidden";document.getElementById("copyItem").onclick=()=>{navigator.clipboard?.writeText(m.n+"\\n"+m.desc+"\\n"+money(m.price)+" 起").then(()=>alert("已複製車款資訊"))};}
 function closeModal(){overlay.classList.remove("show");document.body.style.overflow=""}document.getElementById("close").onclick=closeModal;overlay.addEventListener("click",e=>{if(e.target===overlay)closeModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 document.getElementById("menuBtn").onclick=()=>document.getElementById("navLinks").classList.toggle("show");document.querySelectorAll("#navLinks a").forEach(a=>a.onclick=()=>document.getElementById("navLinks").classList.remove("show"));
-/* Existing store spreadsheet feed, product images are optional; published catalog prices stay sourced from the supplied PDF. */
-(async function(){try{const u="https://script.google.com/macros/s/AKfycbytRiR-nUxEnjrZAaAS4uV7Xgo_-1EI1k9fTIeY4bm-zk-_rYZX4xB5UoiSVAGzlCxB4Q/exec";const r=await fetch(u);if(!r.ok)return;const rows=await r.json();if(!Array.isArray(rows))return;const images=rows.map(x=>({name:String(x.name||x["商品名稱"]||x["商品名稱/規格"]||x["品名"]||"").toLowerCase(),url:String(x.image||x["圖片網址"]||x["商品圖片"]||x.imageUrl||x.img||"")})).filter(x=>/^https:\/\//.test(x.url));for(let m of models){let mt=images.find(x=>x.name.includes(m.n.toLowerCase()));if(mt)pictures[m.n]=mt.url}render()}catch(e){/* optional source unavailable */}})();
+/* Google 試算表商品後台：支援原本 A:F，以及新 G:J 欄。
+   對照名稱更新既有商品，其餘新增成網站商品。
+   資料來源需允許公開讀取：Apps Script 或公開 CSV。 */
+const SHEET_ID="1fo3Ck6CFY8azzj6L31fLXXmby_WasKTKkFXyr7xQFmM";
+const SHEET_FEED="https://script.google.com/macros/s/AKfycbytRiR-nUxEnjrZAaAS4uV7Xgo_-1EI1k9fTIeY4bm-zk-_rYZX4xB5UoiSVAGzlCxB4Q/exec";
+const SHEET_CSV="https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/export?format=csv&gid=0";
+function parseCSV(text){
+  const rows=[];let row=[],field="",quotes=false;
+  for(let i=0;i<text.length;i++){let c=text[i];
+    if(c==='"'&&quotes&&text[i+1]==='"'){field+='"';i++;continue}
+    if(c==='"'){quotes=!quotes;continue}
+    if(!quotes&&(c===','||c==='\n'||c==='\r')){row.push(field);field="";
+      if(c!==','){if(row.some(v=>String(v).trim()!==""))rows.push(row);row=[];if(c==='\r'&&text[i+1]==='\n')i++}
+    }else field+=c;
+  }
+  row.push(field);if(row.some(v=>String(v).trim()!==""))rows.push(row);
+  const keys=(rows.shift()||[]).map(x=>String(x).trim().toLowerCase());
+  return rows.map(row=>Object.fromEntries(keys.map((k,i)=>[k,row[i]??""])));
+}
+const cleanText=v=>String(v??"").trim();
+const priceNumber=v=>{const p=Number(cleanText(v).replace(/[,NT$\s元]/g,""));return Number.isFinite(p)&&p>=0?p:null};
+const categoryMap={"電動滑板車":"滑板","滑板車":"滑板","微型二輪":"通勤","電輔車":"通勤","電動車":"通勤","經典性能":"性能","城市通勤":"通勤","16吋胖胎":"胖胎","16 吋胖胎":"胖胎","配件":"配件","通勤":"通勤","性能":"性能","胖胎":"胖胎","滑板":"滑板"};
+const canonical=v=>cleanText(v).toLowerCase().replace(/[\s\-・_]/g,"");
+function variantsFrom(v){return cleanText(v).split("|").map(pair=>{const sep=pair.lastIndexOf(":");if(sep<0)return null;const label=pair.slice(0,sep).trim(),num=priceNumber(pair.slice(sep+1));return label&&num!==null?[label,num]:null}).filter(Boolean)}
+function toRows(data){
+  if(Array.isArray(data)){if(data[0]&&Array.isArray(data[0])){const head=data[0].map(x=>cleanText(x).toLowerCase());return data.slice(1).map(values=>Object.fromEntries(head.map((h,i)=>[h,values[i]])))}
+    return data}
+  if(data&&Array.isArray(data.data))return data.data;
+  if(data&&Array.isArray(data.rows))return data.rows;
+  if(data&&Array.isArray(data.products))return data.products;
+  return [];
+}
+function applySheetRows(data){
+ let changes=0;const disabled=new Set();
+ for(const r of toRows(data)){
+   const n=cleanText(r.name||r["商品名稱"]||r["品名"]);if(!n)continue;
+   const status=cleanText(r.status||r["上架狀態"]||"上架");
+   const hit=models.find(m=>canonical(m.n)===canonical(n));
+   if(status==="下架"||status.toLowerCase()==="hidden"){if(hit)disabled.add(hit.n);continue}
+   const rawcat=cleanText(r.category||r["商品分類"]||"通勤"),cat=categoryMap[rawcat]||"通勤";
+   const p=priceNumber(r.price||r["售價"]||r["建議售價"]);
+   const desc=cleanText(r.title||r["商品描述"]||r["描述"]||n);
+   const url=cleanText(r.image||r["圖片網址"]||r["商品圖片"]||r.imageurl||r.img);
+   const tags=cleanText(r.tags||r["特色標籤"]).split(/[,，]/).map(s=>s.trim()).filter(Boolean);
+   const variants=variantsFrom(r.variants||r["規格售價"]);
+   const sort=Number(r.sort)||9999;
+   const entry={n,cat,price:p,desc,tags:tags.length?tags:[rawcat],variants,unit:"",sort,_sheet:true};
+   if(hit){Object.assign(hit,{...entry,price:p??hit.price,tags:tags.length?tags:hit.tags,variants:variants.length?variants:hit.variants});}
+   else models.push(entry);
+   if(/^https:\/\/[^\s]+$/i.test(url))pictures[n]=url;
+   changes++;
+ }
+ if(disabled.size){for(let i=models.length-1;i>=0;i--)if(disabled.has(models[i].n))models.splice(i,1)}
+ models.sort((a,b)=>(a.sort??9999)-(b.sort??9999));
+ render();return changes;
+}
+async function loadSheet(){
+ let lastError;
+ const sources=[
+   async()=>{const r=await fetch(SHEET_FEED+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("Apps Script "+r.status);return await r.json()},
+   async()=>{const r=await fetch(SHEET_CSV+"&t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("CSV "+r.status);const s=await r.text();if(/^\s*<!doctype html|^\s*<html/i.test(s))throw Error("Google Sheet not published");return parseCSV(s)}
+ ];
+ for(const load of sources){try{const data=await load();const parsed=toRows(data);if(parsed.length){applySheetRows(parsed);return}}catch(e){lastError=e}}
+ console.warn("EVMAN 試算表無法公開讀取，保留網站原有商品。",lastError);
+}
+loadSheet();
 render();
 </script></body></html>
