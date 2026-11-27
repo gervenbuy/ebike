@@ -190,8 +190,8 @@ function applySheetRows(data){
 async function loadSheet(){
  let lastError;
  const sources=[
-   async()=>{const r=await fetch(SHEET_FEED+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("Apps Script "+r.status);return await r.json()},
-   async()=>{const r=await fetch(SHEET_CSV+"&t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("CSV "+r.status);const s=await r.text();if(/^\s*<!doctype html|^\s*<html/i.test(s))throw Error("Google Sheet not published");return parseCSV(s)}
+   async()=>{const r=await fetch(SHEET_CSV+"&t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("CSV "+r.status);const s=await r.text();if(/^\s*<!doctype html|^\s*<html/i.test(s))throw Error("Google Sheet not published");return parseCSV(s)},
+   async()=>{const r=await fetch(SHEET_FEED+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("Apps Script "+r.status);return await r.json()}
  ];
  for(const load of sources){try{const data=await load();const parsed=toRows(data);if(parsed.length){applySheetRows(parsed);return}}catch(e){lastError=e}}
  console.warn("EVMAN 試算表無法公開讀取，保留網站原有商品。",lastError);
