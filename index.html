@@ -185,6 +185,26 @@ header .brand-logo{display:block;width:245px;height:auto;max-width:100%;object-f
  .product-visual .view-dm-hint{font-size:10px;padding:7px 8px}
 }
 
+
+/* Contact/hero phone button — dark translucent glass, readable white text */
+.contact .btn-phone,
+.hero-actions .btn-phone {
+  background: rgba(255,255,255,0.08);
+  color: #ffffff;
+  border: 1px solid rgba(255,255,255,0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.contact .btn-phone:hover,
+.hero-actions .btn-phone:hover {
+  background: rgba(255,255,255,0.14);
+  color: #ffffff;
+}
+.contact .btn-phone:focus-visible,
+.hero-actions .btn-phone:focus-visible {
+  outline: 3px solid #ffa124;
+  outline-offset: 3px;
+}
 </style>
 </head>
 <body>
@@ -206,7 +226,7 @@ header .brand-logo{display:block;width:245px;height:auto;max-width:100%;object-f
 <section class="band"><div class="container"><div><div class="overline">BUILD YOUR RIDE</div><h2>車款選擇多，交給懂車的人。</h2><p>可比較電池容量、版本差異、預估續航與售後服務。若不確定車款，直接把需求傳給 EVMAN 客服。</p></div><a class="btn btn-orange" href="https://lin.ee/yMJl8aY" target="_blank" rel="noopener">立即 LINE 諮詢 ↗</a></div></section>
 <section class="section" id="why"><div class="container"><div class="section-head"><div><span class="overline">EVMAN SERVICE</span><h2>專業服務，不只賣車。</h2><p class="muted">選車、維修、電池與配件需求，都能找到值得信賴的對話窗口。</p></div></div><div class="benefits"><div class="benefit"><div class="num">01 /</div><h3>車款挑選與規格比較</h3><p>依照用途、預算與電池容量，協助找出適合的電輔車、微型二輪或電動滑板車。</p></div><div class="benefit"><div class="num">02 /</div><h3>專業維修與保養</h3><p>電能車檢修、配件處理與維護諮詢，提供台中在地售後服務。</p></div><div class="benefit"><div class="num">03 /</div><h3>到府維修收送</h3><p>台中市可洽詢到府維修收送，是否可安排及費用依地區與車況確認。</p></div></div></div></section>
 <section class="section" id="accessories" style="padding-top:20px"><div class="container"><div class="section-head"><div><span class="overline">ACCESSORIES</span><h2>配件升級・細節更到位</h2><p class="muted">後視鏡、手機架、水壺架及實用滑板車配件，協助打造自己的騎乘風格。</p></div><button class="btn btn-dark" onclick="selectCat('配件')">查看全部配件 →</button></div><div class="benefits"><div class="benefit"><div class="num">◉</div><h3>安全視野</h3><p>大視野後視鏡，提高騎乘時的視線便利性。</p></div><div class="benefit"><div class="num">⌘</div><h3>便利收納</h3><p>手機支架、水壺架、車座收納及多功能掛勾。</p></div><div class="benefit"><div class="num">✦</div><h3>風格搭配</h3><p>商品相容性、尺寸及安裝服務請洽門市確認。</p></div></div></div></section>
-<section class="section contact" id="contact"><div class="container contact-grid"><div><div class="overline">VISIT EVMAN</div><h2>下一段旅程，<br>從電車男開始。</h2><p>來店諮詢、車型比較、售後維修及電能車相關需求，歡迎直接聯絡我們。建議先與門市確認服務時間和試乘安排。</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-orange" href="https://lin.ee/yMJl8aY" target="_blank" rel="noopener">官方 LINE 洽詢 ↗</a><a class="btn btn-outline" href="tel:0901413441">電話聯絡</a></div></div><div class="contact-box"><div class="contact-line"><span>門市名稱</span><b>電車男電能車 EVMAN</b></div><div class="contact-line"><span>聯絡電話</span><b>0901-413-441</b></div><div class="contact-line"><span>官方 LINE</span><b>@056nsbrk</b></div><div class="contact-line"><span>門市地址</span><b>台中市建成路 802 號（近台中路口）</b></div><div class="contact-line"><span>專業服務</span><b>電輔車・微型二輪・維修買賣</b></div><div style="padding-top:20px"><a class="btn btn-orange" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%BB%BA%E6%88%90%E8%B7%AF802%E8%99%9F">Google 地圖導航 ↗</a></div></div></div></section>
+<section class="section contact" id="contact"><div class="container contact-grid"><div><div class="overline">VISIT EVMAN</div><h2>下一段旅程，<br>從電車男開始。</h2><p>來店諮詢、車型比較、售後維修及電能車相關需求，歡迎直接聯絡我們。建議先與門市確認服務時間和試乘安排。</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-orange" href="https://lin.ee/yMJl8aY" target="_blank" rel="noopener">官方 LINE 洽詢 ↗</a><a class="btn btn-phone" href="tel:0901413441" aria-label="撥打電車男電能車 0901-413-441">☎ 聯絡電話</a></div></div><div class="contact-box"><div class="contact-line"><span>門市名稱</span><b>電車男電能車 EVMAN</b></div><div class="contact-line"><span>聯絡電話</span><b>0901-413-441</b></div><div class="contact-line"><span>官方 LINE</span><b>@056nsbrk</b></div><div class="contact-line"><span>門市地址</span><b>台中市建成路 802 號（近台中路口）</b></div><div class="contact-line"><span>專業服務</span><b>電輔車・微型二輪・維修買賣</b></div><div style="padding-top:20px"><a class="btn btn-orange" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%BB%BA%E6%88%90%E8%B7%AF802%E8%99%9F">Google 地圖導航 ↗</a></div></div></div></section>
 </main>
 <footer><div class="container"><span>© 2026 EVMAN 電車男電能車 · ELECTRIC MOBILITY</span><span>本網站資訊僅供選車參考，售價與合法上路資格請向門市確認。</span></div></footer>
 <a class="float-line" href="https://lin.ee/yMJl8aY" rel="noopener" target="_blank">LINE 客服 ↗</a>
