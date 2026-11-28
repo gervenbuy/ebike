@@ -145,6 +145,46 @@ header .brand{display:flex;min-width:245px;align-items:center;justify-content:fl
 header .brand-logo{display:block;width:245px;height:auto;max-width:100%;object-fit:contain;flex:none}
 @media(max-width:1000px){header .brand{min-width:200px}header .brand-logo{width:200px}}
 @media(max-width:730px){header .brand{min-width:0}header .brand-logo{width:188px;height:auto}}
+
+/* PRODUCT VIEW 2.0: Square product covers, original-ratio full-length DM in detail drawer */
+.product-visual{height:auto;aspect-ratio:1/1;background:#fff;isolation:isolate}
+.product-visual img{height:100%;width:100%;object-fit:contain;object-position:center;background:#fff;display:block;padding:12px;box-sizing:border-box}
+.product-visual .product-image-button{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:0;border:0;background:#fff;z-index:1;cursor:zoom-in}
+.product-visual .product-image-button:hover img{transform:scale(1.025)}
+.product-visual .product-image-button img{transition:transform .22s ease}
+.product-visual .product-image-button:focus-visible{outline:4px solid #ff941c;outline-offset:-5px}
+.product-visual .product-image-button .machine{top:50%;transform:translateY(-50%)}
+.product-visual .product-image-button .cover-error{padding:30px;color:#747a80;line-height:2;font-size:14px}
+.product-visual .stripe{z-index:2;pointer-events:none}
+.product-visual .type{pointer-events:none;z-index:3}
+.product-visual .view-dm-hint{position:absolute;right:14px;bottom:15px;z-index:3;background:#ff941c;color:#151515;border-radius:7px;padding:8px 10px;font-size:11px;font-weight:800;pointer-events:none}
+.product-visual:after{z-index:0}
+.overlay .dialog{max-width:1130px;width:min(1130px,96vw);max-height:94vh;padding:30px 32px}
+.dm-modal-head{margin-bottom:20px;padding-right:35px}.dm-modal-head h2{margin:7px 0 8px;font-size:clamp(26px,3vw,37px)}.dm-modal-head p{font-size:12px;color:#81848a;line-height:1.7;margin:0}
+.dm-content{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:27px;align-items:start}
+.dm-media-col{min-width:0}.dm-media-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;font-size:13px}
+.dm-original{color:#df7b0b;font-weight:800;font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.dm-image-panel{width:100%;height:min(69vh,800px);overflow-y:auto;overscroll-behavior:contain;border:1px solid #e2e3e2;background:#f7f7f6;border-radius:12px;box-shadow:0 5px 20px #1111;padding:7px}
+.dm-photo{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;background:#fff}
+.dm-image-panel.dm-no-photo{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px;color:#73777a;padding:30px;line-height:2}
+.dm-no-photo span{font:900 65px "Barlow Condensed",sans-serif;color:#ff941c}
+.dm-unavailable{padding:35px 20px;text-align:center;color:#777}
+.dm-info-panel{min-width:0;max-height:76vh;overflow:auto;padding:6px 4px 18px 0}
+.dm-info-label{font:800 13px "Barlow Condensed";letter-spacing:2px;color:#e5870c}
+.dm-info-panel h3{font-size:23px;margin:10px 0}
+.dm-desc{font-size:13px;color:#777e81;line-height:1.9;margin-bottom:20px}
+.dm-info-panel .variants{font-size:13px;margin:16px 0 20px}.dm-info-panel .variants td,.dm-info-panel .variants th{padding:11px 9px}
+.dm-disclaimer{font-size:11px;color:#929596;line-height:1.85}
+.dm-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.dm-actions .btn{font-size:13px;padding:12px 16px}
+@media(max-width:730px){
+ .overlay{padding:0;align-items:stretch}.overlay .dialog{max-width:none;width:100%;max-height:100dvh;min-height:100dvh;border-radius:0;padding:23px 15px 28px}
+ .dm-content{grid-template-columns:1fr;gap:21px}.dm-image-panel{height:auto;max-height:65vh;overflow-y:auto}
+ .dm-info-panel{max-height:none;overflow:visible}
+ .dm-modal-head{padding-right:32px}.dm-modal-head p{font-size:11px}
+ .product-visual .view-dm-hint{font-size:10px;padding:7px 8px}
+}
+
 </style>
 </head>
 <body>
@@ -203,22 +243,48 @@ const models=[
 ];
 const money=p=>p==null?"價格請洽詢":"NT$ "+p.toLocaleString("zh-TW");
 const cards=document.getElementById("cards"),search=document.getElementById("search"),empty=document.getElementById("empty");
-let cat="全部";let pictures={};
+let cat="全部";let pictures={};let covers={};
 function productSvg(type){let emoji=type==="配件"?"⚙":type==="滑板"?"🛴":"⚡";return '<span class="machine">'+emoji+'</span>'}
-function render(){const q=search.value.trim().toLowerCase();const shown=models.filter(m=>(cat==="全部"||m.cat===cat)&&(!q||(m.n+" "+m.desc+" "+m.tags.join(" ")).toLowerCase().includes(q)));
-cards.innerHTML=shown.map(m=>{const index=models.indexOf(m),photo=pictures[m.n];return '<article class="product"><div class="product-visual"><div class="stripe"></div>'+(photo?'<img loading="lazy" src="'+photo+'" alt="'+m.n.replaceAll('"',"")+'" onerror="this.style.display=\'none\'">':productSvg(m.cat))+'<span class="type">'+m.cat+' / EVMAN</span></div><div class="product-body"><span class="mini">ELECTRIC MOBILITY</span><h3>'+m.n+'</h3><p>'+m.desc+'</p><div class="product-tags">'+m.tags.map(t=>'<span>'+t+'</span>').join("")+'</div><div class="product-foot"><span class="money">'+(m.price==null?'<small>歡迎詢價</small>':money(m.price)+' <small>起</small>')+'</span><button data-idx="'+index+'">查看規格 ↗</button></div></div></article>'}).join("");
-empty.hidden=shown.length!==0;
+function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
+function safePicture(v){const s=String(v||"").trim();try{const u=new URL(s);return u.protocol==="https:"||u.protocol==="http:"?escapeHtml(s):""}catch(_){return ""}}
+function render(){
+  const q=search.value.trim().toLowerCase();
+  const shown=models.filter(m=>(cat==="全部"||m.cat===cat)&&(!q||(m.n+" "+m.desc+" "+m.tags.join(" ")).toLowerCase().includes(q)));
+  cards.innerHTML=shown.map(m=>{
+    const index=models.indexOf(m),photo=safePicture(covers[m.n]||pictures[m.n]),name=escapeHtml(m.n),category=escapeHtml(m.cat);
+    const artwork=photo
+      ?'<img class="cover-photo" loading="lazy" decoding="async" src="'+photo+'" alt="'+name+'商品預覽" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="cover-error" hidden>圖片載入失敗<br>請查看商品詳情</span>'
+      :productSvg(m.cat);
+    return '<article class="product"><div class="product-visual"><button class="product-image-button" data-idx="'+index+'" type="button" aria-label="查看 '+name+' 完整產品 DM">'+artwork+'</button><div class="stripe"></div><span class="type">'+category+' / EVMAN</span><span class="view-dm-hint" aria-hidden="true">查看完整 DM ↗</span></div><div class="product-body"><span class="mini">ELECTRIC MOBILITY</span><h3>'+name+'</h3><p>'+escapeHtml(m.desc)+'</p><div class="product-tags">'+m.tags.map(t=>'<span>'+escapeHtml(t)+'</span>').join("")+'</div><div class="product-foot"><span class="money">'+(m.price==null?'<small>歡迎詢價</small>':money(m.price)+' <small>起</small>')+'</span><button data-idx="'+index+'" type="button">查看完整 DM ↗</button></div></div></article>';
+  }).join("");
+  empty.hidden=shown.length!==0;
 }
 function selectCat(c){cat=c;document.querySelectorAll(".pill").forEach(b=>b.classList.toggle("active",b.dataset.cat===c));search.value="";render();document.getElementById("models").scrollIntoView({behavior:"smooth"})}
 document.querySelectorAll(".pill").forEach(b=>b.addEventListener("click",()=>selectCat(b.dataset.cat)));search.addEventListener("input",render);
 cards.addEventListener("click",e=>{const b=e.target.closest("button[data-idx]");if(!b)return;showModel(models[+b.dataset.idx]);});
 const overlay=document.getElementById("overlay"),detail=document.getElementById("detail");
-function showModel(m){let variants=m.variants.length?'<table class="variants"><thead><tr><th>版本／電池容量</th><th>參考售價</th></tr></thead><tbody>'+m.variants.map(v=>'<tr><td>'+v[0]+(typeof v[0]==="number"?m.unit:"")+'</td><td>'+money(v[1])+'</td></tr>').join("")+'</tbody></table>':'<p>商品規格、相容性與售價請向門市確認。</p>';
-detail.innerHTML='<span class="overline">'+m.cat.toUpperCase()+' / EVMAN</span><h2>'+m.n+'</h2><p style="color:#737780;line-height:1.8">'+m.desc+'</p>'+variants+'<p style="color:#8b8f94;font-size:12px">※ 圖片與規格僅供參考。車輛實際配置、行駛資格及法規適用請向門市確認。</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-orange" href="https://lin.ee/yMJl8aY" target="_blank" rel="noopener">LINE 詢問這款車 ↗</a><button class="btn btn-outline" id="copyItem">複製車款資訊</button></div>';
-overlay.classList.add("show");document.body.style.overflow="hidden";document.getElementById("copyItem").onclick=()=>{navigator.clipboard?.writeText(m.n+"\\n"+m.desc+"\\n"+money(m.price)+" 起").then(()=>alert("已複製車款資訊"))};}
+function showModel(m){
+ const dm=safePicture(pictures[m.n]||covers[m.n]);
+ const name=escapeHtml(m.n),desc=escapeHtml(m.desc);
+ const variants=m.variants.length
+   ?'<table class="variants"><thead><tr><th>版本／電池容量</th><th>參考售價</th></tr></thead><tbody>'+m.variants.map(v=>'<tr><td>'+escapeHtml(v[0])+(typeof v[0]==="number"?escapeHtml(m.unit):"")+'</td><td>'+money(v[1])+'</td></tr>').join("")+'</tbody></table>'
+   :'<p class="dm-spec-empty">商品規格、相容性與售價請向門市確認。</p>';
+ const dmView=dm
+   ?'<div class="dm-image-panel"><img class="dm-photo" src="'+dm+'" alt="'+name+' 長版產品 DM" decoding="async"><p class="dm-unavailable" hidden>圖片暫時無法載入，請嘗試開啟原始圖檔。</p></div>'
+   :'<div class="dm-image-panel dm-no-photo"><span>DM</span><p>這款商品尚未上傳詳細 DM<br>可先查看右側規格，或直接透過 LINE 詢問。</p></div>';
+ const originLink=dm?'<a class="dm-original" href="'+dm+'" target="_blank" rel="noopener noreferrer">單獨開啟原始 DM ↗</a>':'';
+ detail.innerHTML='<div class="dm-modal-head"><span class="overline">'+escapeHtml(m.cat).toUpperCase()+' / EVMAN</span><h2>'+name+'</h2><p>點擊預覽即可查看商品完整 DM，圖片不裁切；若是長圖可向下捲動。</p></div>'
+  +'<div class="dm-content"><div class="dm-media-col"><div class="dm-media-toolbar"><strong>完整商品 DM</strong>'+originLink+'</div>'+dmView+'</div>'
+  +'<div class="dm-info-panel"><div class="dm-info-label">PRODUCT DETAIL</div><h3>規格與參考售價</h3><p class="dm-desc">'+desc+'</p>'+variants
+  +'<p class="dm-disclaimer">※ 圖片、規格與售價僅供參考，實際配置、行駛資格與法規適用請向門市確認。</p>'
+  +'<div class="dm-actions"><a class="btn btn-orange" href="https://lin.ee/yMJl8aY" target="_blank" rel="noopener noreferrer">LINE 詢問這款車 ↗</a><button class="btn btn-outline" id="copyItem" type="button">複製車款資訊</button></div></div></div>';
+ overlay.classList.add("show");document.body.style.overflow="hidden";
+ const img=detail.querySelector(".dm-photo");if(img)img.addEventListener("error",()=>{img.hidden=true;detail.querySelector(".dm-unavailable").hidden=false});
+ const copy=detail.querySelector("#copyItem");if(copy)copy.onclick=()=>navigator.clipboard?.writeText(m.n+"\n"+m.desc+"\n"+money(m.price)+" 起").then(()=>{copy.textContent="已複製 ✓"}).catch(()=>{copy.textContent="請手動選取複製"});
+}
 function closeModal(){overlay.classList.remove("show");document.body.style.overflow=""}document.getElementById("close").onclick=closeModal;overlay.addEventListener("click",e=>{if(e.target===overlay)closeModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 document.getElementById("menuBtn").onclick=()=>document.getElementById("navLinks").classList.toggle("show");document.querySelectorAll("#navLinks a").forEach(a=>a.onclick=()=>document.getElementById("navLinks").classList.remove("show"));
-/* Google 試算表商品後台：支援原本 A:F，以及新 G:J 欄。
+/* Google 試算表商品後台：支援 A:F 原欄、G:J 上架資訊、K 正方形首圖。
    對照名稱更新既有商品，其餘新增成網站商品。
    資料來源需允許公開讀取：Apps Script 或公開 CSV。 */
 const SHEET_ID="1fo3Ck6CFY8azzj6L31fLXXmby_WasKTKkFXyr7xQFmM";
@@ -261,6 +327,7 @@ function applySheetRows(data){
    const p=priceNumber(r.price||r["售價"]||r["建議售價"]);
    const desc=cleanText(r.title||r["商品描述"]||r["描述"]||n);
    const url=cleanText(r.image||r["圖片網址"]||r["商品圖片"]||r.imageurl||r.img);
+   const coverUrl=cleanText(r.cover_image||r["正方形首圖"]||r["商品首圖"]||r["首圖網址"]);
    const tags=cleanText(r.tags||r["特色標籤"]).split(/[,，]/).map(s=>s.trim()).filter(Boolean);
    const variants=variantsFrom(r.variants||r["規格售價"]);
    const sort=Number(r.sort)||9999;
@@ -268,6 +335,7 @@ function applySheetRows(data){
    if(hit){Object.assign(hit,{...entry,price:p??hit.price,tags:tags.length?tags:hit.tags,variants:variants.length?variants:hit.variants});}
    else models.push(entry);
    if(/^https:\/\/[^\s]+$/i.test(url))pictures[n]=url;
+   if(/^https:\/\/[^\s]+$/i.test(coverUrl))covers[n]=coverUrl;
    changes++;
  }
  if(disabled.size){for(let i=models.length-1;i>=0;i--)if(disabled.has(models[i].n))models.splice(i,1)}
