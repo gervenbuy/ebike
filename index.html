@@ -76,13 +76,85 @@ footer{background:#111316;color:#a9adb2;padding:27px 0;font-size:12px}footer .co
 .hero-animation-fallback span{display:block;font-size:15px;letter-spacing:2px;text-align:center;color:white}
 @media(max-width:730px){.hero-animation{width:100%;height:auto;aspect-ratio:16/9;margin:10px auto 0;border-radius:13px}.hero-animation img{object-fit:contain;background:#15171b}}
 @media(prefers-reduced-motion:reduce){.hero-animation{transition:none}}
+
+/* Cinematic full-bleed YouTube hero — EVMAN charcoal / orange CIS. */
+.hero-cinematic{
+  position:relative;
+  isolation:isolate;
+  background:#121417;
+  min-height:clamp(700px,calc(100svh - 115px),1020px);
+  overflow:hidden;
+}
+.hero-cinematic:before{z-index:2;opacity:.37;pointer-events:none;left:auto;right:10%;border-left-width:55px;border-right-width:60px}
+.hero-video{position:absolute;inset:0;z-index:0;overflow:hidden;background:
+  linear-gradient(115deg,#191b1e65,#12141660),
+  url("https://i.ytimg.com/vi/Az6p2vIn1nI/hqdefault.jpg") center/cover no-repeat;
+  pointer-events:none;
+}
+.hero-video iframe{
+  position:absolute;top:50%;left:50%;
+  width:100%;height:100%;
+  border:0;pointer-events:none;
+  transform:translate(-50%,-50%);
+  filter:brightness(.86) contrast(1.08) saturate(1.04);
+}
+.hero-video-overlay{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,
+    rgba(12,14,17,.93) 0%,rgba(12,14,17,.78) 27%,
+    rgba(12,14,17,.53) 53%,rgba(12,14,17,.25) 79%,rgba(12,14,17,.16) 100%),
+    linear-gradient(0deg,rgba(12,14,17,.69),transparent 31%,transparent 75%,rgba(12,14,17,.20));
+}
+.hero-cinematic .hero-grid{
+  position:relative;z-index:3;display:flex;align-items:center;
+  min-height:clamp(700px,calc(100svh - 115px),1020px);
+  padding-top:85px;padding-bottom:108px;
+}
+.hero-copy{width:min(100%,765px)}
+.hero-copy h1{text-shadow:0 5px 25px #0007}
+.hero-copy p{max-width:660px;color:#e3e5e6;text-shadow:0 2px 14px #0009}
+.hero-copy .hero-highlights{max-width:690px}
+.hero-copy .hero-highlights div{color:#d2d3d5}
+.hero-watch{
+  z-index:4;position:absolute;right:max(35px,calc((100vw - 1240px)/2));bottom:32px;
+  display:inline-flex;align-items:center;gap:11px;border:1px solid #ffffff69;
+  border-radius:99px;padding:11px 17px;color:#fff;background:#12141773;
+  backdrop-filter:blur(12px);font-size:12px;letter-spacing:.8px;font-weight:800;
+  transition:background .2s,transform .2s;
+}
+.hero-watch:hover{background:#ff941c;color:#181818;transform:translateY(-2px)}
+.watch-icon{border:1px solid currentColor;border-radius:50%;width:22px;height:22px;display:inline-grid;place-items:center;font-size:8px}
+@media(max-width:730px){
+  .hero-cinematic{min-height:710px}
+  .hero-cinematic .hero-grid{min-height:710px;padding-top:95px;padding-bottom:96px;display:flex;align-items:flex-start}
+  .hero-cinematic .hero-copy{max-width:100%}
+  .hero-cinematic .hero-copy h1{font-size:clamp(42px,10vw,65px);letter-spacing:-1.5px}
+  .hero-cinematic .hero-copy p{font-size:13px}
+  .hero-cinematic .hero-highlights{gap:14px}
+  .hero-cinematic .hero-highlights strong{font-size:24px}
+  .hero-video-overlay{background:linear-gradient(180deg,#121417b5 0%,#121417ad 45%,#12141777 78%,#121417b8 100%)}
+  .hero-watch{bottom:20px;right:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-video iframe{display:none}
+}
+
 </style>
 </head>
 <body>
 <div class="utility"><div class="container"><span>台中在地電能移動服務 <b>／</b> 專業銷售・維修保養・到府收送</span><span>台中市建成路 802 號　　☎ 0901-413-441</span></div></div>
 <header><nav class="container"><a class="brand" href="#top" aria-label="EVMAN 電車男首頁"><span class="word">E<span class="v">V</span>MAN</span><small>電車男電能車</small></a><button class="menuBtn" id="menuBtn" aria-label="展開選單">☰</button><div class="links" id="navLinks"><a href="#models">熱門車款</a><a href="#why">我們的服務</a><a href="#accessories">配件選物</a><a href="#contact">門市資訊</a><a class="btn btn-orange" href="https://lin.ee/yMJl8aY" target="_blank" rel="noopener">LINE 專人客服 ↗</a></div></nav></header>
 <main id="top">
-<section class="hero"><div class="container hero-grid"><div><div class="eyebrow">EVMAN / ELECTRIC MOBILITY</div><h1>重新定義<br>你的<em>移動方式。</em></h1><p>從城市通勤到戶外探索，探索適合你的電能車生活。<br>台中在地專業選車、試乘諮詢、維修保養與到府收送，讓每次出發更自在。</p><div class="hero-actions"><a class="btn btn-orange" href="#models">探索全系列車款 ↗</a><a class="btn btn-ghost" href="#contact">聯絡門市 →</a></div><div class="hero-highlights"><div><strong>16"+</strong>胖胎系列選擇</div><div><strong>800W</strong>指定胖胎車電機</div><div><strong>TAICHUNG</strong>台中在地售後</div></div></div><div class="hero-animation" aria-label="EVMAN 電動滑板車宣傳動畫"><img src="https://i.meee.com.tw/87jqGLP.gif" alt="EVMAN 黑橘科技風電動滑板車動態展示" decoding="async" fetchpriority="high" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><div class="hero-animation-fallback" hidden>⚡<span>EVMAN / ELECTRIC MOBILITY</span></div></div></div></section>
+<section class="hero hero-cinematic">
+  <div class="hero-video" aria-hidden="true">
+    <iframe id="evmanHeroVideo"
+      src="https://www.youtube-nocookie.com/embed/Az6p2vIn1nI?autoplay=1&amp;mute=1&amp;controls=0&amp;loop=1&amp;playlist=Az6p2vIn1nI&amp;playsinline=1&amp;rel=0&amp;modestbranding=1&amp;iv_load_policy=3&amp;disablekb=1&amp;fs=0"
+      title="EVMAN 影片動態主視覺" tabindex="-1" frameborder="0"
+      allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+      referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  <div class="hero-video-overlay" aria-hidden="true"></div>
+  <div class="container hero-grid"><div class="hero-copy"><div class="eyebrow">EVMAN / ELECTRIC MOBILITY</div><h1>重新定義<br>你的<em>移動方式。</em></h1><p>從城市通勤到戶外探索，探索適合你的電能車生活。<br>台中在地專業選車、試乘諮詢、維修保養與到府收送，讓每次出發更自在。</p><div class="hero-actions"><a class="btn btn-orange" href="#models">探索全系列車款 ↗</a><a class="btn btn-ghost" href="#contact">聯絡門市 →</a></div><div class="hero-highlights"><div><strong>16"+</strong>胖胎系列選擇</div><div><strong>800W</strong>指定胖胎車電機</div><div><strong>TAICHUNG</strong>台中在地售後</div></div></div></div><a class="hero-watch" href="https://youtu.be/Az6p2vIn1nI" target="_blank" rel="noopener noreferrer" aria-label="在 YouTube 觀看完整影片（含聲音）"><span class="watch-icon">▶</span> 觀看完整影片 <span aria-hidden="true">↗</span></a></section>
 <div class="stats"><div class="container stats-row"><div class="stat"><strong>01</strong><span>台中在地門市</span></div><div class="stat"><strong>02</strong><span>多樣電池可選配</span></div><div class="stat"><strong>03</strong><span>維修買賣服務</span></div><div class="stat"><strong>04</strong><span>預約諮詢與收送</span></div></div></div>
 <section class="section" id="models"><div class="container"><div class="section-head"><div><span class="overline">DISCOVER THE COLLECTION</span><h2>探索車款・挑選你的電能生活</h2><p class="muted">依照最新版商品型錄整理；有不同電池容量與版本的車款，點選「查看規格」即可比較。</p></div><a class="btn btn-outline" href="https://lin.ee/yMJl8aY" target="_blank" rel="noopener">有選車問題？詢問我們 ↗</a></div><div class="controls" id="filters"><button class="pill active" data-cat="全部">全部車款</button><button class="pill" data-cat="性能">經典性能</button><button class="pill" data-cat="通勤">城市通勤</button><button class="pill" data-cat="胖胎">16 吋胖胎</button><button class="pill" data-cat="滑板">電動滑板車</button><button class="pill" data-cat="配件">電能車配件</button><input class="search" id="search" placeholder="搜尋車款／型號..." aria-label="搜尋商品"></div><div class="cards" id="cards"></div><div class="empty" id="empty" hidden>找不到符合的商品，試試其他搜尋字詞。</div><p class="muted" style="margin-top:25px">※ 參考售價為原提供型錄資料，依實際規格、電池與現場報價為準；續航和速度可能因載重、路況及騎乘方式而異。</p></div></section>
 <section class="band"><div class="container"><div><div class="overline">BUILD YOUR RIDE</div><h2>車款選擇多，交給懂車的人。</h2><p>可比較電池容量、版本差異、預估續航與售後服務。若不確定車款，直接把需求傳給 EVMAN 客服。</p></div><a class="btn btn-orange" href="https://lin.ee/yMJl8aY" target="_blank" rel="noopener">立即 LINE 諮詢 ↗</a></div></section>
@@ -207,4 +279,18 @@ async function loadSheet(){
 }
 loadSheet();
 render();
+
+/* Crop YouTube player like object-fit: cover, including portrait phones. */
+(function(){
+ const hero=document.querySelector(".hero-cinematic"), frame=document.getElementById("evmanHeroVideo");
+ if(!hero||!frame)return;
+ function cover(){
+  const w=hero.clientWidth,h=hero.clientHeight,r=16/9;
+  const fw=Math.max(w,h*r),fh=Math.max(h,w/r);
+  frame.style.width=Math.ceil(fw)+"px";
+  frame.style.height=Math.ceil(fh)+"px";
+ }
+ cover();window.addEventListener("resize",cover,{passive:true});
+ if("ResizeObserver" in window)new ResizeObserver(cover).observe(hero);
+})();
 </script></body></html>
