@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#151719">
+<title>迪特軍 EV｜工單工作台</title>
+<style>
+:root{--ink:#1c2024;--muted:#5d646c;--brand:#a64713;--line:#dedfdb;--panel:#fff;--orange:#f3924f;--page:#f6f5f2;--focus:#ab460b;color-scheme:light}*{box-sizing:border-box}html{scroll-padding-top:20px}body{margin:0;background:var(--page);color:var(--ink);font:16px/1.6 system-ui,"Noto Sans TC",sans-serif}a{color:inherit}button,input,select{font:inherit}[hidden]{display:none!important}.frame{width:min(1140px,calc(100% - 40px));margin:auto}.bar{background:#151719;color:#f7f7f4;border-bottom:1px solid #33383b}.bar .frame{min-height:65px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{text-decoration:none;font-weight:850;letter-spacing:.05em}.brand b{color:#ffa974}.bar nav{display:flex;gap:22px;font-size:.86rem}.bar nav a{color:#e7e9ea;text-decoration:none}.bar nav a:hover{color:#ffa974}.hero{background:#151719;color:#fff;padding:38px 0 58px;border-bottom:4px solid var(--orange)}.hero .frame{display:grid;grid-template-columns:1.22fr 1fr;gap:48px;align-items:center}.eyebrow{letter-spacing:.15em;font-size:.78rem;font-weight:800;color:var(--brand);margin:0 0 8px}.hero .eyebrow{color:#ffa974}.hero h1{font-size:clamp(2.15rem,5vw,4.65rem);line-height:1.04;letter-spacing:-.06em;margin:0 0 18px}.hero p:not(.eyebrow){color:#dbddda;margin:0;max-width:39ch}.sequence{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.sequence span{display:inline-flex;padding:5px 10px;border:1px solid #4a4f53;border-radius:6px;color:#edede8;font-size:.78rem}.access{background:#23282b;border:1px solid #42484b;border-radius:14px;padding:21px;min-width:0}.access h2{margin:0 0 6px;font-size:1.18rem}.access form{margin:14px 0 4px}.access label{display:block;margin-bottom:5px;font-size:.88rem}.access input{background:#151719;color:#fff;width:100%;border:1px solid #60696d;border-radius:8px;padding:10px;min-height:46px}.access input::placeholder{color:#aeb6b8}.access .help{font-size:.82rem;margin-top:8px!important}.access .state{color:#ffceac!important;margin:8px 0!important;font-size:.85rem;min-height:1.35rem}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.btn{border:1px solid #c9cbc7;background:#fff;color:var(--ink);display:inline-flex;text-align:center;align-items:center;justify-content:center;border-radius:8px;text-decoration:none;padding:.55rem .8rem;min-height:44px;font-weight:750;font-size:.88rem;cursor:pointer}.btn:hover{border-color:var(--brand)}.btn.hot{background:var(--orange);border-color:var(--orange);color:#171717}.btn.alt{background:#23282b;border-color:#687175;color:#f9faf9}.btn.alt:hover{border-color:var(--orange)}:focus-visible{outline:3px solid #ec7d38;outline-offset:3px}.section{padding:39px 0 3px}.section .intro{margin:4px 0 16px;color:var(--muted)}h2{font-size:clamp(1.45rem,3vw,2rem);line-height:1.2;margin:0}.heading{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.demo{display:inline-flex;background:#fae7d9;color:#71340e;border-radius:99px;padding:3px 9px;font-size:.74rem;font-weight:800}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.metric{appearance:none;border:1px solid var(--line);background:var(--panel);border-radius:10px;text-align:left;padding:10px 14px;min-height:66px;cursor:pointer;color:var(--ink)}.metric[aria-pressed=true]{background:#ffede0;border-color:#ba5a22}.metric strong{font-size:1.37rem;line-height:1.1;display:block}.metric span{font-size:.82rem}.searchrow{display:grid;grid-template-columns:1.7fr 1fr;gap:10px;margin:15px 0 8px}.searchrow label{display:grid;gap:4px;color:var(--muted);font-size:.86rem}.searchrow input,.searchrow select{min-height:45px;border:1px solid #c9ccc7;border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink);min-width:0;width:100%}.result{font-size:.84rem;color:var(--muted);margin:0 0 8px}.cards,.commands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.card,.command{background:#fff;border:1px solid var(--line);border-radius:11px;padding:14px;min-width:0;overflow-wrap:anywhere}.card h3,.command h3{margin:6px 0;font-size:1.03rem}.tag{display:inline-block;border-radius:99px;background:#fff2e4;color:#814018;font-size:.77rem;font-weight:800;padding:2px 8px}.id{font-size:.77rem;color:var(--muted);margin-left:6px;font-family:ui-monospace,monospace}.card p,.command p{margin:5px 0;font-size:.88rem}.owner{color:var(--muted)}.next{border-top:1px solid #e7e6e3;padding-top:6px}.next b{color:var(--brand)}.command{display:flex;flex-direction:column;align-items:start;gap:7px}.command .btn{margin-top:auto}.empty{margin:0;padding:15px;border:1px dashed #bcc1bd;border-radius:8px;color:var(--muted)}footer{margin-top:38px;border-top:1px solid var(--line);padding:22px 0 30px;color:var(--muted);font-size:.83rem}
+@media(max-width:800px){.hero .frame{grid-template-columns:1fr;gap:26px}.hero{padding:30px 0}.cards,.commands{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:500px){.frame{width:calc(100% - 24px)}.bar .frame{min-height:54px}.bar nav{gap:9px;font-size:.76rem}.brand{font-size:.85rem}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.cards,.commands{grid-template-columns:1fr}.searchrow{grid-template-columns:1fr}.section{padding-top:28px}.access{padding:14px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="frame"><a class="brand" href="#top">迪特軍 <b>EV</b> ／ 工單</a><nav aria-label="工作台導覽"><a href="#access">團隊入口</a><a href="#demo">看板示範</a><a href="#commands">對話指令</a></nav></div></header>
+<main id="top">
+<section class="hero"><div class="frame">
+<div><p class="eyebrow">EV SERVICE DESK</p><h1>維修工單工作台</h1><p>每天先看誰要跟進、哪張在等零件、哪些車可以通知取件。</p><div class="sequence"><span>01 進入工單表</span><span>02 確認下一步</span><span>03 回填處理結果</span></div></div>
+<section class="access" id="access" aria-labelledby="access-title"><h2 id="access-title">正式工單入口</h2>
+<p class="help">工單由 Google 試算表保存。請使用有權限的 Google 帳號開啟。</p>
+<form id="setup"><label for="sheet-url">貼上團隊提供的 Google 試算表網址</label><input id="sheet-url" type="url" placeholder="https://docs.google.com/spreadsheets/d/…" autocomplete="off" maxlength="450"><div class="actions"><button class="btn hot" type="submit">設定工單入口</button></div></form>
+<div class="actions" id="sheet-actions" hidden><a class="btn hot" id="open-sheet" target="_blank" rel="noopener noreferrer">開啟正式工單表 ↗</a><a class="btn alt" id="open-history" target="_blank" rel="noopener noreferrer" hidden>異動紀錄 ↗</a><button class="btn alt" id="change" type="button">更換連結</button></div>
+<p class="state" id="sheet-state" role="status" aria-live="polite"></p><p class="help">網站不讀取或上傳工單。連結只放在此頁網址的 # 後方，不會送給網站主機。</p><noscript><p>此入口需要 JavaScript。你也可以直接使用團隊提供的 Google 試算表連結。</p></noscript>
+</section>
+</div></section>
+<section class="section frame" id="demo" aria-labelledby="demo-title">
+<div class="heading"><h2 id="demo-title">工單看板示範</h2><span class="demo">虛構資料</span></div><p class="intro">下面用三筆假工單示範篩選與交接，不代表團隊的目前進度。</p>
+<nav class="metrics" id="filters" aria-label="依工單狀態篩選"></nav>
+<div class="searchrow"><label for="query">搜尋車型、工單號或維修事項<input id="query" type="search" placeholder="例如：X9 或 DEMO-002"></label><label for="assignee">負責人<select id="assignee"><option value="">全部負責人</option><option>範例技師 A</option><option>範例技師 B</option></select></label></div>
+<p class="result" aria-live="polite" id="result"></p><div class="cards" id="cards"></div><p class="empty" id="empty" hidden>沒有符合的示範工單。請調整搜尋或篩選條件。</p>
+</section>
+<section class="section frame" id="commands" aria-labelledby="commands-title"><h2 id="commands-title">對話工單指令</h2><p class="intro">把指令貼到已獲授權的工單對話。網站本身不會新增或修改 Google 試算表。</p>
+<div class="commands" id="command-list"></div><p class="result" id="copy-state" role="status" aria-live="polite"></p></section>
+</main>
+<footer class="frame">迪特軍 EV 團隊入口。勿將正式工單或客戶資料貼到公開頁面。</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const validId=s=>typeof s==='string'&&/^[A-Za-z0-9_-]{20,100}$/.test(s);
+const gid=s=>typeof s==='string'&&/^\d{1,12}$/.test(s)?s:'';
+const docRoot='https://docs.google.com/spreadsheets/d/';
+function parse(input){
+  let x;try{x=new URL(input.trim())}catch{return null}
+  if(x.origin!=='https://docs.google.com'||x.username||x.password)return null;
+  const match=x.pathname.match(/^\/spreadsheets\/d\/([A-Za-z0-9_-]+)(?:\/edit)?\/?$/);
+  if(!validId(match?.[1]))return null;
+  return {id:match[1],work:gid(new URLSearchParams(x.hash.slice(1)).get('gid'))||gid(x.searchParams.get('gid')),log:''};
+}
+function fromHash(){
+  const h=new URLSearchParams(location.hash.slice(1)), id=h.get('sheet');
+  return validId(id)?{id,work:gid(h.get('work')),log:gid(h.get('log'))}:null;
+}
+function showLink(link){
+  $('setup').hidden=Boolean(link);$('sheet-actions').hidden=!link;
+  $('open-sheet').removeAttribute('href');$('open-history').removeAttribute('href');$('open-history').hidden=true;
+  if(!link){$('sheet-state').textContent='尚未設定團隊試算表。';return}
+  const base=docRoot+link.id+'/edit';
+  $('open-sheet').href=base+(link.work?'#gid='+link.work:'');
+  if(link.log){$('open-history').href=base+'#gid='+link.log;$('open-history').hidden=false}
+  $('sheet-state').textContent='入口已就緒，實際存取權限由 Google 驗證。';
+}
+$('setup').addEventListener('submit',e=>{
+  e.preventDefault();const value=parse($('sheet-url').value);
+  if(!value){$('sheet-state').textContent='請貼上 docs.google.com 的 Google 試算表網址。';return}
+  const hash=new URLSearchParams({sheet:value.id});
+  if(value.work)hash.set('work',value.work);
+  history.replaceState(null,'','#'+hash);$('sheet-url').value='';showLink(value);$('open-sheet').focus();
+});
+$('change').addEventListener('click',()=>{history.replaceState(null,'',location.pathname);showLink(null);$('sheet-url').focus()});
+showLink(fromHash());
+for(const a of document.querySelectorAll('.bar a[href^="#"]'))a.addEventListener('click',e=>{
+ const target=$(a.hash.slice(1));if(!target)return;
+ if(fromHash()){
+  e.preventDefault();target.setAttribute('tabindex','-1');target.focus({preventScroll:true});target.scrollIntoView();
+ }
+});
+window.addEventListener('hashchange',()=>showLink(fromHash()));
+const demo=[
+ ['DEMO-001','Waymax X9','待報價','範例技師 A','開機無反應，需檢查供電','先檢測電池，再確認報價'],
+ ['DEMO-002','Waymax V1','待零件','範例技師 B','後輪破損，需更換外胎','向供應商確認外胎到貨日'],
+ ['DEMO-003','Waymax Lite-3','待取車','範例技師 A','煞車調整完成，已試車','聯繫確認取車時段']
+];
+const n=(tag,t,c)=>{const el=document.createElement(tag);if(t!==undefined)el.textContent=t;if(c)el.className=c;return el};let filter='';
+for(const [label,value] of [['未結案',''],['待報價','待報價'],['待零件','待零件'],['待取車','待取車']]){
+ const b=n('button',undefined,'metric');b.type='button';b.dataset.status=value;b.append(n('strong',demo.filter(row=>!value||row[2]===value).length),n('span',label));
+ b.addEventListener('click',()=>{filter=value;render()});$('filters').append(b);
+}
+function render(){
+ const q=$('query').value.trim().toLowerCase(), a=$('assignee').value;
+ const rows=demo.filter(row=>(!filter||row[2]===filter)&&(!a||row[3]===a)&&(!q||row.some(x=>x.toLowerCase().includes(q))));
+ for(const b of $('filters').children)b.setAttribute('aria-pressed',String(b.dataset.status===filter));
+ $('result').textContent='顯示 '+rows.length+'／'+demo.length+' 筆示範工單';$('empty').hidden=rows.length>0;
+ $('cards').replaceChildren(...rows.map(([id,model,status,owner,issue,action])=>{
+  const c=n('article',undefined,'card');c.append(n('span',status,'tag'),n('span',id,'id'),n('h3',model),n('p',issue),n('p','負責：'+owner,'owner'));
+  const p=n('p',undefined,'next');p.append(n('b','下一步：'),document.createTextNode(action));c.append(p);return c;
+ }));
+}
+$('query').addEventListener('input',render);$('assignee').addEventListener('change',render);render();
+for(const [label,content] of [
+ ['建立工單','請建立一張工單：車型 X9，開不了機，待報價，先檢查電池。'],
+ ['更新工單','請將 DEMO-002 改為維修中，下一步是安裝外胎並試車。'],
+ ['整理待辦','請列出今天到期與已逾期的未結案工單，包含負責人與下一步。']
+]){
+ const c=n('article',undefined,'command'), p=n('p',content), b=n('button','複製指令','btn');b.type='button';b.setAttribute('aria-label','複製'+label+'指令');
+ b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(content);$('copy-state').textContent='已複製「'+label+'」指令。'}catch{const selection=window.getSelection();if(selection){const range=document.createRange();range.selectNodeContents(p);selection.removeAllRanges();selection.addRange(range)}$('copy-state').textContent='無法直接複製，請手動複製上方指令。'}});
+ c.append(n('h3',label),p,b);$('command-list').append(c);
+}
+</script>
+</body>
+</html>
