@@ -34,9 +34,9 @@
 <div><p class="eyebrow">EVMAN SERVICE DESK</p><h1>智慧工單系統 2.0</h1><p>每天先看誰要跟進、哪張在等零件、哪些車可以通知取件。</p><div class="sequence"><span>01 Google 授權</span><span>02 即時看板</span><span>03 回填處理結果</span></div></div>
 <section class="access" id="access" aria-labelledby="access-title"><h2 id="access-title">團隊安全登入</h2>
 <p class="help">以有試算表權限的 Google 帳號授權唯讀存取。未授權不顯示任何工單。</p>
-<form id="setup"><label for="sheet-url">私人正式工單表網址</label><input id="sheet-url" type="url" autocomplete="off" required placeholder="https://docs.google.com/spreadsheets/d/…"><label for="client-id" style="margin-top:10px">Google OAuth 網頁用戶端 ID</label><input id="client-id" autocomplete="off" required placeholder="…apps.googleusercontent.com"><div class="actions"><button class="btn hot" id="login" type="submit">Google 授權登入</button><button class="btn alt" id="logout" type="button" hidden>登出</button></div></form>
+<form id="setup"><label for="sheet-url">私人正式工單表網址</label><input id="sheet-url" type="url" autocomplete="off" required placeholder="https://docs.google.com/spreadsheets/d/…"><div class="actions"><button class="btn hot" id="login" type="submit">使用 Google 帳號登入</button><button class="btn alt" id="logout" type="button" hidden>登出</button></div></form>
 <div class="actions"><a class="btn alt" id="open-sheet" target="_blank" rel="noopener noreferrer" hidden>開啟正式工單表 ↗</a><a class="btn alt" id="open-history" target="_blank" rel="noopener noreferrer" hidden>異動紀錄 ↗</a></div>
-<p class="state" id="sheet-state" role="status" aria-live="polite">尚未授權。</p><p class="help">首次設定需由管理者建立 OAuth 網頁用戶端。請勿輸入 Client Secret、密碼或權杖。授權權杖僅存在本頁記憶體。</p><details><summary>管理者設定指引</summary><p class="help">在 <a href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer">Google Cloud Console</a> 啟用 Google Sheets API，設定 OAuth 同意畫面及測試使用者，建立 Web application 用戶端，授權 JavaScript 來源 https://gervenbuy.github.io，複製 Client ID 至上方。團隊成員仍須已有正式工單表的存取權限。</p></details>
+<p class="state" id="sheet-state" role="status" aria-live="polite">尚未授權。</p><p class="help">Google 登入設定已內建。首次使用請貼上團隊提供的私人試算表網址，之後可使用此頁網址保留設定。授權權杖僅存在本頁記憶體。</p><details><summary>管理者設定指引</summary><p class="help">在 <a href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer">Google Cloud Console</a> 啟用 Google Sheets API，設定 OAuth 同意畫面及測試使用者，建立 Web application 用戶端，授權 JavaScript 來源 https://gervenbuy.github.io。團隊成員仍須已有正式工單表的存取權限。</p></details>
 </section></div></section>
 <section class="section frame" id="demo" aria-labelledby="demo-title">
 <div class="heading"><h2 id="demo-title">正式工單即時看板</h2><span class="demo" id="sync-badge">尚未登入</span><button class="btn" id="refresh" disabled>立即同步</button></div><p class="intro" id="sync-info">授權成功後每 30 秒同步；僅顯示正式工單。</p>
@@ -60,15 +60,15 @@ const root='https://docs.google.com/spreadsheets/d/';
 const validId=s=>/^[A-Za-z0-9_-]{20,100}$/.test(s||'');
 function parseSheet(s){try{const u=new URL(s);if(u.origin!=='https://docs.google.com'||u.username||u.password)return '';const m=u.pathname.match(/^\/spreadsheets\/d\/([A-Za-z0-9_-]+)(?:\/edit)?\/?$/);return validId(m?.[1])?m[1]:''}catch{return ''}}
 const hash=new URLSearchParams(location.hash.slice(1));if(validId(hash.get('sheet')))$('sheet-url').value=root+hash.get('sheet')+'/edit';
-try{$('client-id').value=localStorage.getItem('evman-workorders-oauth-client')||''}catch{}
+const client='1032463629096-ck02vuuvpgl87j35r3c2fq1os645vn2b.apps.googleusercontent.com';
+try{localStorage.removeItem('evman-workorders-oauth-client')}catch{}
 function clearView(){rows=[];$('cards').replaceChildren();$('filters').replaceChildren();$('assignee').replaceChildren(new Option('全部負責人',''));$('query').value='';$('result').textContent='';$('board').hidden=true;$('locked').hidden=false;$('refresh').disabled=true;}
-function reset(message){generation++;if(controller)controller.abort();controller=null;busy=false;token='';expires=0;sheet='';clearView();$('sheet-state').textContent=message;$('sync-badge').textContent='尚未登入';$('sync-info').textContent='授權成功後每 30 秒同步；僅顯示正式工單。';$('login').disabled=false;$('logout').hidden=true;$('sheet-url').disabled=false;$('client-id').disabled=false;for(const id of ['open-sheet','open-history']){$(id).hidden=true;$(id).removeAttribute('href')}}
+function reset(message){generation++;if(controller)controller.abort();controller=null;busy=false;token='';expires=0;sheet='';clearView();$('sheet-state').textContent=message;$('sync-badge').textContent='尚未登入';$('sync-info').textContent='授權成功後每 30 秒同步；僅顯示正式工單。';$('login').disabled=false;$('logout').hidden=true;$('sheet-url').disabled=false;for(const id of ['open-sheet','open-history']){$(id).hidden=true;$(id).removeAttribute('href')}}
 $('setup').addEventListener('submit',e=>{
- e.preventDefault();const id=parseSheet($('sheet-url').value.trim()),client=$('client-id').value.trim();
- if(!id||!/^\d+-[A-Za-z0-9_-]+\.apps\.googleusercontent\.com$/.test(client)){$('sheet-state').textContent='請輸入正確試算表網址及 OAuth Client ID。';return}
+ e.preventDefault();const id=parseSheet($('sheet-url').value.trim());
+ if(!id||!/^\d+-[A-Za-z0-9_-]+\.apps\.googleusercontent\.com$/.test(client)){$('sheet-state').textContent='請輸入正確的私人試算表網址。';return}
  if(!window.google?.accounts?.oauth2){$('sheet-state').textContent='Google 授權服務尚未載入，請重新整理或檢查網路。';return}
- reset('等待 Google 授權…');const g=generation;$('login').disabled=true;$('sheet-url').disabled=true;$('client-id').disabled=true;
- try{localStorage.setItem('evman-workorders-oauth-client',client)}catch{}
+ reset('等待 Google 授權…');const g=generation;$('login').disabled=true;$('sheet-url').disabled=true;
  try{
  const tc=google.accounts.oauth2.initTokenClient({client_id:client,scope,include_granted_scopes:false,callback:r=>{
  if(g!==generation)return;
