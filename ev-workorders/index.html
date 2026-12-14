@@ -27,6 +27,8 @@
 @media(max-width:355px){.bar .frame{flex-wrap:wrap;justify-content:center;padding:5px 0}.bar nav{padding-bottom:5px}}
  
 .intake-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}.intake-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.intake-panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0;box-shadow:0 2px 4px #2b1a0710}.intake-panel h3{margin:0 0 12px;font-size:1.2rem}.sop-progress{height:8px;background:#ede9e1;border-radius:12px;overflow:hidden;margin:8px 0 12px}.sop-progress>div{height:100%;background:#ffa124;width:0;transition:width .15s}.sop-step{display:grid;grid-template-columns:24px 1fr;gap:11px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}.sop-step input{width:20px;height:20px;accent-color:#a75109;margin:3px 0 0}.sop-step strong{display:block;color:#252321}.sop-step small{display:block;color:var(--muted);font-size:.85rem}.sop-step:has(input:checked) strong{color:#7b571c}.sop-rule{background:#fff0d7;border-left:3px solid #ffa124;padding:10px 12px;border-radius:4px;margin:15px 0;font-size:.87rem}.intake-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.intake-fields label,.intake-wide label{display:grid;gap:4px;color:var(--muted);font-size:.85rem}.intake-panel input:not([type=checkbox]),.intake-panel select,.intake-panel textarea{font:inherit;font-size:1rem;width:100%;min-width:0;border:1px solid #cbc8c1;border-radius:8px;background:#fff;color:var(--ink);padding:9px;min-height:44px}.intake-panel textarea{resize:vertical;min-height:78px}.intake-wide{margin-top:10px}.intake-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.intake-preview{margin-top:12px}.intake-preview textarea{min-height:200px;white-space:pre-wrap}.intake-privacy{font-size:.82rem;color:var(--muted);margin:8px 0}.bar nav{flex-wrap:wrap;justify-content:flex-end}.intake-guard{margin:8px 0}.intake-panel button:disabled{opacity:.5;cursor:not-allowed}@media(max-width:800px){.intake-layout{grid-template-columns:1fr}}@media(max-width:500px){.intake-panel{padding:14px}.intake-fields{grid-template-columns:1fr}.bar .frame{flex-wrap:wrap;padding:6px 0}.bar nav{justify-content:flex-start;gap:10px}}
+.queue-bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.queue-bar .btn{background:#fff;color:var(--ink);border:1px solid var(--line);cursor:pointer}.queue-bar .btn[aria-pressed=true]{background:#fff0d7;border-color:var(--brand);color:#71390c;font-weight:750}.searchrow{grid-template-columns:2fr 1fr 1fr}.ticket-issue{white-space:pre-line;overflow-wrap:anywhere}.card .due-chip{display:inline-block;margin:0 6px 4px 0;background:#f0ede7;color:#494542}.card .due-overdue{background:#fee6e0;color:#942810}.card .due-today{background:#fff0d7;color:#71390c}.card:has(.due-overdue){border-left:4px solid #b74732}.card:has(.due-today){border-left:4px solid #ffa124}
+@media(max-width:650px){.searchrow{grid-template-columns:1fr 1fr}.searchrow label:first-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -42,8 +44,8 @@
 </section></div></section>
 <section class="section frame" id="demo" aria-labelledby="demo-title">
 <div class="heading"><h2 id="demo-title">正式工單即時看板</h2><span class="demo" id="sync-badge">尚未登入</span><button class="btn" id="refresh" disabled>立即同步</button></div><p class="intro" id="sync-info">授權成功後每 30 秒同步；僅顯示正式工單。</p>
-<div id="board" hidden><nav class="metrics" id="filters" aria-label="依工單狀態篩選"></nav>
-<div class="searchrow"><label for="query">搜尋工單號、客戶、車型或維修事項<input id="query" type="search" placeholder="輸入關鍵字" autocomplete="off"></label><label for="assignee">負責人<select id="assignee"><option value="">全部負責人</option></select></label></div>
+<div id="board" hidden><div class="queue-bar" id="queue-filters" role="group" aria-label="依跟進時間篩選"></div><nav class="metrics" id="filters" aria-label="依工單狀態篩選"></nav>
+<div class="searchrow"><label for="query">搜尋工單號、客戶、車型或維修事項<input id="query" type="search" placeholder="輸入關鍵字" autocomplete="off"></label><label for="assignee">負責人<select id="assignee"><option value="">全部負責人</option><option value="__unassigned__">未指派</option></select></label><label for="vehicle">車種<select id="vehicle"><option value="">全部車種</option><option>電動滑板車</option><option>電輔車</option><option>微型二輪電動車</option><option>未標註車種</option></select></label></div>
 <p class="result" aria-live="polite" id="result"></p><div class="cards" id="cards"></div><p class="empty" id="empty" hidden>沒有符合的正式工單。</p></div>
 <p class="empty" id="locked">請先登入並完成 Google 授權，正式工單才會顯示。</p></section>
 <section class="section frame" id="intake" aria-labelledby="intake-title">
@@ -90,7 +92,7 @@ const $=id=>document.getElementById(id), n=(tag,t,c)=>{const e=document.createEl
 const statuses=['待報價','待預約','維修中','待零件','待取車','已完成','已取消'];
 const scope='https://www.googleapis.com/auth/spreadsheets.readonly';
 const headers=['工單號','車型','維修事項','狀態','負責人','下一步','下次跟進日','建立時間','最後更新','結案時間','資料類型'];
-let token='',expires=0,sheet='',rows=[],filter='open',generation=0,busy=false,controller=null;
+let token='',expires=0,sheet='',rows=[],filter='open',queue='any',generation=0,busy=false,controller=null;
 const root='https://docs.google.com/spreadsheets/d/';
 const validId=s=>/^[A-Za-z0-9_-]{20,100}$/.test(s||'');
 function parseSheet(s){try{const u=new URL(s);if(u.origin!=='https://docs.google.com'||u.username||u.password)return '';const m=u.pathname.match(/^\/spreadsheets\/d\/([A-Za-z0-9_-]+)(?:\/edit)?\/?$/);return validId(m?.[1])?m[1]:''}catch{return ''}}
@@ -100,7 +102,7 @@ function configure(id){if(!validId(id))return;$('sheet-url').value=root+id+'/edi
 if(preset)configure(preset);else $('sheet-settings').open=true;
 const client='1032463629096-ck02vuuvpgl87j35r3c2fq1os645vn2b.apps.googleusercontent.com';
 try{localStorage.removeItem('evman-workorders-oauth-client')}catch{}
-function clearView(){lockIntake();rows=[];$('cards').replaceChildren();$('filters').replaceChildren();$('assignee').replaceChildren(new Option('全部負責人',''));$('query').value='';$('result').textContent='';$('board').hidden=true;$('locked').hidden=false;$('refresh').disabled=true;}
+function clearView(){lockIntake();rows=[];$('cards').replaceChildren();$('filters').replaceChildren();$('queue-filters').replaceChildren();queue='any';filter='open';$('vehicle').value='';$('assignee').replaceChildren(new Option('全部負責人',''));$('query').value='';$('result').textContent='';$('board').hidden=true;$('locked').hidden=false;$('refresh').disabled=true;}
 function reset(message){generation++;if(controller)controller.abort();controller=null;busy=false;token='';expires=0;sheet='';clearView();$('sheet-state').textContent=message;$('sync-badge').textContent='尚未登入';$('sync-info').textContent='授權成功後每 30 秒同步；僅顯示正式工單。';$('login').disabled=false;$('logout').hidden=true;$('sheet-url').disabled=false;$('open-history').hidden=true;$('open-history').removeAttribute('href');const configured=parseSheet($('sheet-url').value.trim());if(configured)configure(configured);else{$('open-sheet').hidden=true;$('open-sheet').removeAttribute('href');$('sheet-settings').open=true;$('configured').hidden=true}}
 $('setup').addEventListener('submit',e=>{
  e.preventDefault();const id=parseSheet($('sheet-url').value.trim());
@@ -119,13 +121,55 @@ $('setup').addEventListener('submit',e=>{
  }catch{reset('無法啟動 Google 授權，請確認 OAuth 設定。')}
 });
 $('logout').addEventListener('click',()=>{const old=token;reset('已登出，畫面資料已清除。');if(old&&window.google?.accounts?.oauth2)google.accounts.oauth2.revoke(old,()=>{})});
+const queueOptions=[['不限跟進日','any'],['今天跟進','today'],['已逾期','overdue'],['待排程','unscheduled']];
+const isOpen=r=>!['已完成','已取消'].includes(r[3]);
+const taipeiDay=(d=new Date())=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+function dateKey(raw){
+ const m=String(raw??'').trim().match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?=$|[\sT])/);
+ if(!m)return '';
+ const [,ys,ms,ds]=m,y=Number(ys),mo=Number(ms),d=Number(ds),test=new Date(Date.UTC(y,mo-1,d));
+ return test.getUTCFullYear()===y&&test.getUTCMonth()===mo-1&&test.getUTCDate()===d?ys+'-'+ms.padStart(2,'0')+'-'+ds.padStart(2,'0'):'';
+}
+function dueState(r,today){
+ if(!isOpen(r))return 'closed';
+ const d=dateKey(r[6]);
+ return !d?'unscheduled':d<today?'overdue':d===today?'today':'future';
+}
+function vehicleKind(model){
+ if(/滑板車/.test(model))return '電動滑板車';
+ if(/電輔車|電動輔助自行車/.test(model))return '電輔車';
+ if(/微型.*二輪|微電車/.test(model))return '微型二輪電動車';
+ return '未標註車種';
+}
+const dueOrder={overdue:0,today:1,future:2,unscheduled:3,closed:4};
+const matchesStatus=(r,s)=>s==='all'||(s==='open'?isOpen(r):r[3]===s);
+function filterOrders(rows,{today,filter,queue,owner,vehicle,q}){
+ const tokens=q.normalize('NFKC').toLowerCase().split(/\s+/).filter(Boolean);
+ return rows.filter(r=>matchesStatus(r,filter)&&(queue==='any'||dueState(r,today)===queue)&&
+  (!owner||(owner==='__unassigned__'?!r[4]:r[4]===owner))&&(!vehicle||vehicleKind(r[1])===vehicle)&&
+  (!tokens.length||tokens.every(s=>r.join(' ').normalize('NFKC').toLowerCase().includes(s))))
+  .sort((a,b)=>(dueOrder[dueState(a,today)]-dueOrder[dueState(b,today)])||
+   (isOpen(a)&&['overdue','future'].includes(dueState(a,today))?dateKey(a[6]).localeCompare(dateKey(b[6])):0)||
+   b[0].localeCompare(a[0],'en',{numeric:true}));
+}
+function formalRows(values){
+ const head=values[0]||[],idx=headers.map(x=>head.indexOf(x));if(idx.some(i=>i<0))throw Error('工單欄位不符');
+ return values.slice(1).map(r=>idx.map(i=>String(r[i]??'').trim())).filter(r=>r[0]&&r[10]==='正式');
+}
 function render(){
- const q=$('query').value.trim().toLowerCase(),owner=$('assignee').value;
- const match=(r,s)=>s==='all'||(s==='open'?!['已完成','已取消'].includes(r[3]):r[3]===s);
- $('filters').replaceChildren(...[['未結案','open'],['全部','all'],...statuses.map(s=>[s,s])].map(([label,s])=>{const b=n('button',undefined,'metric');b.type='button';b.setAttribute('aria-pressed',String(filter===s));b.append(n('strong',rows.filter(r=>match(r,s)).length),n('span',label));b.addEventListener('click',()=>{filter=s;render()});return b}));
- const visible=rows.filter(r=>match(r,filter)&&(!owner||r[4]===owner)&&(!q||r.some(x=>x.toLowerCase().includes(q))));
+ const today=taipeiDay(),q=$('query').value,owner=$('assignee').value,vehicle=$('vehicle').value;
+ const button=(label,active,c,action,key)=>{const b=n('button',undefined,c);b.type='button';b.setAttribute('aria-pressed',String(active));b.dataset.filterKey=key;b.addEventListener('click',()=>{action();render()});return b};
+ const focused=document.activeElement?.dataset.filterKey;
+ $('queue-filters').replaceChildren(...queueOptions.map(([label,s])=>{const b=button(label,queue===s,'btn',()=>{queue=s;if(s!=='any')filter='open'},'queue-'+s);b.textContent=s==='any'?label:label+' '+rows.filter(r=>dueState(r,today)===s).length;return b}));
+ $('filters').replaceChildren(...[['未結案','open'],['全部','all'],...statuses.map(s=>[s,s])].map(([label,s])=>{const b=button(label,filter===s,'metric',()=>{filter=s;if(['已完成','已取消','all'].includes(s))queue='any'},'status-'+s);b.append(n('strong',rows.filter(r=>matchesStatus(r,s)&&(queue==='any'||dueState(r,today)===queue)).length),n('span',label));return b}));
+ if(focused)[...$('queue-filters').children,...$('filters').children].find(b=>b.dataset.filterKey===focused)?.focus({preventScroll:true});
+ const visible=filterOrders(rows,{today,q,owner,vehicle,filter,queue});
  $('result').textContent='顯示 '+visible.length+'／'+rows.length+' 筆正式工單';$('empty').hidden=visible.length>0;
- $('cards').replaceChildren(...visible.map(r=>{const c=n('article',undefined,'card');c.append(n('span',r[3]||'未設定','tag'),n('span',r[0],'id'),n('h3',r[1]||'未填車型'),n('p',r[2]),n('p','負責：'+(r[4]||'未指派'),'owner'));const p=n('p',undefined,'next');p.append(n('b','下一步：'),document.createTextNode(r[5]||'未填寫'));c.append(p,n('p','跟進日：'+(r[6]||'未設定'),'owner'),n('p','最後更新：'+(r[8]||'未設定'),'owner'));return c}));
+ $('cards').replaceChildren(...visible.map(r=>{
+ const c=n('article',undefined,'card'),due=dueState(r,today),tag={overdue:'已逾期',today:'今天跟進',unscheduled:'待排程'}[due];
+ c.append(n('span',r[3]||'未設定','tag'),n('span',r[0],'id'));
+ if(tag)c.append(n('span',tag,'tag due-chip due-'+due));
+ c.append(n('h3',r[1]||'未填車型'));const p=n('p',undefined,'next');p.append(n('b','下一步：'),document.createTextNode(r[5]||'未填寫'));c.append(p,n('p',r[2],'ticket-issue'),n('p','負責：'+(r[4]||'未指派'),'owner'),n('p','跟進日：'+(r[6]||'未設定'),'owner'),n('p','最後更新：'+(r[8]||'未設定'),'owner'));return c}));
 }
 async function sync(){
  if(!token||busy)return;if(Date.now()>=expires){reset('授權已到期，請重新登入。');return}
@@ -149,15 +193,14 @@ async function sync(){
  }throw Error('HTTP '+res.status)
  }
  const data=await res.json();if(g!==generation)return;
- const values=data.values||[],head=values[0]||[],idx=headers.map(x=>head.indexOf(x));if(idx.some(i=>i<0))throw Error('工單欄位不符');
- rows=values.slice(1).map(r=>idx.map(i=>String(r[i]??'').trim())).filter(r=>r[0]&&r[10]==='正式');
- const selected=$('assignee').value;$('assignee').replaceChildren(new Option('全部負責人',''),...[...new Set(rows.map(r=>r[4]).filter(Boolean))].sort().map(s=>new Option(s,s)));$('assignee').value=[...$('assignee').options].some(o=>o.value===selected)?selected:'';
+ rows=formalRows(data.values||[]);
+ const selected=$('assignee').value;$('assignee').replaceChildren(new Option('全部負責人',''),new Option('未指派','__unassigned__'),...[...new Set(rows.map(r=>r[4]).filter(Boolean))].sort().map(s=>new Option(s,s)));$('assignee').value=[...$('assignee').options].some(o=>o.value===selected)?selected:'';
  $('open-sheet').href=root+sheet+'/edit';$('open-sheet').hidden=false;$('open-history').href=root+sheet+'/edit#gid=1155844851';$('open-history').hidden=false;
  $('board').hidden=false;$('locked').hidden=true;unlockIntake();render();$('sheet-state').textContent='已授權讀取正式工單。';$('sync-badge').textContent='同步成功';$('sync-info').textContent='最後同步：'+new Date().toLocaleString('zh-TW',{timeZone:'Asia/Taipei'})+'（台北）｜每 30 秒更新';
  }catch(e){if(g!==generation)return;clearView();$('sync-badge').textContent='同步失敗';$('locked').textContent='暫時無法讀取，請立即同步或等待下次重試。';$('sync-info').textContent='同步失敗，已隱藏舊資料。';$('sheet-state').textContent='讀取失敗：'+(e.message==='工單欄位不符'?'正式工單欄位不符':'請檢查網路與 API 設定。')}
  finally{if(g===generation){busy=false;controller=null;$('refresh').disabled=!token}}
 }
-$('refresh').addEventListener('click',sync);$('query').addEventListener('input',render);$('assignee').addEventListener('change',render);setInterval(()=>{if(token){if(Date.now()>=expires)reset('授權已到期，請重新登入。');else if(!document.hidden)sync()}},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&token)sync()});
+$('refresh').addEventListener('click',sync);$('query').addEventListener('input',render);$('assignee').addEventListener('change',render);$('vehicle').addEventListener('change',render);setInterval(()=>{if(token){if(Date.now()>=expires)reset('授權已到期，請重新登入。');else if(!document.hidden)sync()}},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&token)sync()});
 for(const a of document.querySelectorAll('.bar a[href^="#"]'))a.addEventListener('click',e=>{const t=$(a.hash.slice(1));if(t){e.preventDefault();t.setAttribute('tabindex','-1');t.focus({preventScroll:true});t.scrollIntoView()}});
 
 const sopChecks=[...$('sop-list').querySelectorAll('input[type=checkbox]')];
